@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Debug CreateNewMD-CLI",
+            "target": "CreateNewMD-CLI",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug CreateNewMD-CLI"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Release CreateNewMD-CLI",
+            "target": "CreateNewMD-CLI",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release CreateNewMD-CLI"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Debug CreateNewMD-App",
+            "target": "CreateNewMD-App",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug CreateNewMD-App"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Release CreateNewMD-App",
+            "target": "CreateNewMD-App",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release CreateNewMD-App"
+        }
+    ]
+}
