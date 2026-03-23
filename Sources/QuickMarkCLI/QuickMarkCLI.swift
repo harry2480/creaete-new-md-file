@@ -2,12 +2,12 @@ import Foundation
 import ArgumentParser
 import AppKit
 import UserNotifications
-import CreateNewMDBase
+import QuickMarkBase
 
 @main
-struct CreateNewMD: ParsableCommand {
+struct QuickMarkCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
-        commandName: "create-md",
+        commandName: "quickmark",
         abstract: "Creates a new markdown or text file and opens it in your default editor."
     )
     

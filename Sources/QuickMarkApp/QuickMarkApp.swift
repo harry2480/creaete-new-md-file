@@ -1,14 +1,14 @@
 import SwiftUI
 import AppKit
-import CreateNewMDBase
+import QuickMarkBase
 
 @main
-struct CreateNewMDApp: App {
+struct QuickMarkApp: App {
     @StateObject private var settingsManager = SettingsManager.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     
     var body: some Scene {
-        WindowGroup("設定 - CreateNewMD") {
+        WindowGroup("設定 - QuickMark") {
             SettingsView()
                 .environmentObject(settingsManager)
                 .frame(minWidth: 500, minHeight: 400)
@@ -28,7 +28,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Init happens here
         NotificationCenter.default.addObserver(self, selector: #selector(updateMenuBarVisibility), name: UserDefaults.didChangeNotification, object: nil)
         
         DispatchQueue.main.async {
@@ -42,7 +41,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             if statusItem == nil {
                 statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
                 if let button = statusItem?.button {
-                    button.image = NSImage(systemSymbolName: "doc.badge.plus", accessibilityDescription: "CreateNewMD")
+                    button.image = NSImage(systemSymbolName: "doc.badge.plus", accessibilityDescription: "QuickMark")
                 }
                 
                 let menu = NSMenu()
@@ -73,7 +72,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     @objc func createFile() {
-        let cliPath = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("create-md").path
+        let cliPath = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("quickmark").path
         let process = Process()
         process.executableURL = URL(fileURLWithPath: cliPath)
         process.arguments = ["--front-finder"]

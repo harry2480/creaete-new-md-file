@@ -39,6 +39,46 @@
             "target": "CreateNewMD-App",
             "configuration": "release",
             "preLaunchTask": "swift: Build Release CreateNewMD-App"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Debug quickmark",
+            "target": "quickmark",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug quickmark"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Release quickmark",
+            "target": "quickmark",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release quickmark"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Debug QuickMarkApp",
+            "target": "QuickMarkApp",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug QuickMarkApp"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Create-New-Markdown-File}",
+            "name": "Release QuickMarkApp",
+            "target": "QuickMarkApp",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release QuickMarkApp"
         }
     ]
 }

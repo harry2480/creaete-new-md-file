@@ -80,7 +80,7 @@ public class SettingsManager: ObservableObject {
     public init() {
         let fileManager = FileManager.default
         let appSupportURL = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let directoryURL = appSupportURL.appendingPathComponent("CreateNewMD")
+        let directoryURL = appSupportURL.appendingPathComponent("QuickMark")
         
         do {
             if !fileManager.fileExists(atPath: directoryURL.path) {
@@ -91,6 +91,12 @@ public class SettingsManager: ObservableObject {
         }
         
         self.fileURL = directoryURL.appendingPathComponent("settings.json")
+        
+        // Load legacy settings if exist from CreateNewMD
+        let legacyURL = appSupportURL.appendingPathComponent("CreateNewMD").appendingPathComponent("settings.json")
+        if !fileManager.fileExists(atPath: self.fileURL.path) && fileManager.fileExists(atPath: legacyURL.path) {
+            try? fileManager.copyItem(at: legacyURL, to: self.fileURL)
+        }
         
         if let data = try? Data(contentsOf: self.fileURL),
            let loadedSettings = try? JSONDecoder().decode(AppSettings.self, from: data) {

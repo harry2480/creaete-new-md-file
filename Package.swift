@@ -3,31 +3,31 @@
 import PackageDescription
 
 let package = Package(
-    name: "CreateNewMD",
+    name: "QuickMark",
     platforms: [
         .macOS(.v12)
     ],
     products: [
-        .executable(name: "CreateNewMD-CLI", targets: ["CreateNewMD-CLI"]),
-        .executable(name: "CreateNewMD-App", targets: ["CreateNewMD-App"]),
+        .executable(name: "quickmark", targets: ["QuickMarkCLI"]),
+        .executable(name: "QuickMarkApp", targets: ["QuickMarkApp"]),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.2.0"),
     ],
     targets: [
         .target(
-            name: "CreateNewMDBase",
+            name: "QuickMarkBase",
             dependencies: []),
         .executableTarget(
-            name: "CreateNewMD-CLI",
+            name: "QuickMarkCLI",
             dependencies: [
-                "CreateNewMDBase",
+                "QuickMarkBase",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]),
         .executableTarget(
-            name: "CreateNewMD-App",
+            name: "QuickMarkApp",
             dependencies: [
-                "CreateNewMDBase"
+                "QuickMarkBase"
             ]),
     ]
 )

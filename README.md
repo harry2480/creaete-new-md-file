@@ -1,4 +1,4 @@
-# CreateNewMD (macOS)
+# QuickMark (macOS)
 
 macOS上で動作する、任意の場所（最前面のFinderや指定フォルダ等）に即座に新規テキストファイルや Markdown（`.md` / `.txt`）を作成し、お好みのエディタで自動的に開くためのユーティリティアプリ＆CLIツールです。
 
@@ -30,32 +30,32 @@ swift build -c release
 ### 2. 配置
 `.build/release/` フォルダの中に生成された以下のバイナリ＆アプリを利用します。
 
-- **`CreateNewMD.app`** (Macアプリ・設定画面およびメニューバー用)
-- **`create-md`** (CLIツール本体)
+- **`QuickMark.app`** (Macアプリ・設定画面およびメニューバー用)
+- **`quickmark`** (CLIツール本体)
 
 これらを「アプリケーションフォルダ」や、パスの通った `/usr/local/bin` 等に配置します。
 （本プロジェクトフォルダ内でそのままご使用いただくことも可能です）
 
 ## 使い方
 
-### ▶️ 設定アプリとメニューバー常駐
-`CreateNewMD.app` をダブルクリックして起動します。
+### 設定アプリとメニューバー常駐
+`QuickMark.app` をダブルクリックして起動します。
 初回起動時に「一般」「テンプレート」「詳細」のタブ画面が開き、初期設定を行えます。
 
 「メニューバーにアイコンを表示」をオンにしておくと、Macの画面右上のメニューバーにアイコンが常駐し、いつでも設定の呼び出しや「ファイル生成」が可能になります。
 
-### ▶️ CLI からの実行
+### CLI からの実行
 ターミナルやスクリプトから以下のように実行できます。
 
 ```bash
 # カレントディレクトリにデフォルト設定のファイルを作成
-./create-md
+./quickmark
 
 # Finderの最前面ウィンドウに作成
-./create-md --front-finder
+./quickmark --front-finder
 
 # 拡張子やテンプレートを特別に指定して作成し、無理やりデフォルトエディタで開く
-./create-md --path ~/Documents --template "Article" --ext txt --open
+./quickmark --path ~/Documents --template "Article" --ext txt --open
 ```
 
 ### グローバル・ショートカットの登録（おすすめ）
@@ -68,7 +68,7 @@ Mac のどの画面にいても、キーボードショートカット一発で�
 ```applescript
 on run {input, parameters}
     -- CLI のパス（ご自身の配置パスに変更してください）
-    set cliPath to "/Users/ryota/Desktop/dev/Create-New-Markdown-File/create-md"
+    set cliPath to "/Users/ryota/Desktop/dev/Create-New-Markdown-File/quickmark"
     set cmd to cliPath & " --front-finder"
     
     try
@@ -89,9 +89,9 @@ end run
 
 このプロジェクトは Swift 5.9 以上で構成されており、3つのターゲットに分かれています。
 
-- `CreateNewMDBase`: 共通のデータモデル（設定、Enum、Template）と `UserDefaults(JSON)` ストレージ管理。
-- `CreateNewMD-App`: SwiftUI で作られたネイティブ macOS 設定アプリ（兼 メニューバーアプリ）。
-- `CreateNewMD-CLI`: `swift-argument-parser` で構築されたファイル生成用のコア CLI。
+- `QuickMarkBase`: 共通のデータモデル（設定、Enum、Template）と `UserDefaults(JSON)` ストレージ管理。
+- `QuickMarkApp`: SwiftUI で作られたネイティブ macOS 設定アプリ（兼 メニューバーアプリ）。
+- `QuickMarkCLI`: `swift-argument-parser` で構築されたファイル生成用のコア CLI。
 
 ## 要件 (Requirements)
 - macOS 12 Monterey 以降 (Apple Silicon & Intel 両対応)
